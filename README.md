@@ -3,7 +3,10 @@
 | 页面 | 文件 | 在线地址 |
 | --- | --- | --- |
 | 创业板 / 中证红利 比值监测 | `index.html` | https://cxratio2026.github.io/ratio-monitor/ |
-| 斗破苍穹 · 轮盘人生 3.5（去卡顿版，单机干净版） | `doupo-wheel.html` | https://cxratio2026.github.io/ratio-monitor/doupo-wheel.html |
+| 斗破苍穹 · 轮盘人生 3.5（去卡顿版） | `doupo-wheel.html` | https://cxratio2026.github.io/ratio-monitor/doupo-wheel.html |
 
-- `doupo-wheel.html` 是单个 HTML 文件，无外部依赖、不联网，直接打开即可玩；手机浏览器添加到桌面即可长期使用。
+`doupo-wheel.html` 说明：
+
+- 单个 HTML 文件，打开即玩，不依赖外部资源；手机浏览器「添加到主屏幕」后可长期使用。
 - 内容、规则、数值与原版《斗破苍穹 · 轮盘人生 3.5》一致，只做了渲染与加载优化（盘面缓存与空闲预渲染、音效后台分块解码、画布分辨率与排版测量优化）。
+- 保留原版的图鉴 / 成就 / 局数 / 昵称本地存档（存在浏览器本地，不联网）；去掉了需要联网的每日挑战、排行榜与统计脚本。

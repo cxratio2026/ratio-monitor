@@ -131,7 +131,170 @@ button:focus-visible{outline:2px solid #bd4b23;outline-offset:3px}
 @media(max-width:490px){.tools{padding:0 14px}.brand{font-size:14px;gap:7px;letter-spacing:.4px}.brand b{font-size:11px;padding-left:7px}.paneltop{padding:14px 16px}#journal{padding:6px 16px 16px}#foot{gap:6px}#foot button{font-size:12px;padding:8px 10px;min-width:82px}#foot #reroll{min-width:116px}}
 @media(max-width:345px){.brand svg{width:18px}.brand{gap:5px}#foot{gap:5px;padding-inline:6px}#foot button{min-width:80px;padding-inline:8px}#foot #reroll{min-width:112px}}
 @media(max-height:480px){.tools{height:38px}.brand svg{height:20px}body:not(.clean) #surface{top:38px}body:not(.clean) #sheet{width:min(96vw,calc((100svh - 132px - env(safe-area-inset-bottom,0px))*.5625))}}
+/* 玩法与图鉴。只在手玩页挂载，保持原画布和录屏样式。 */
+.lp-ui{--lp-ink:var(--ink,#252c38);--lp-line:var(--line,#e5e7eb);--lp-dim:var(--dim,var(--muted,#626a76));--lp-color:#b7431a;--lp-solid:#272d36;--lp-r:9px;box-sizing:border-box}
+body.clean .lp-ui,.lp-ui[hidden],.lp-ui [hidden]{display:none!important}
+.lp-ui *{box-sizing:border-box}
+#lp-tools{display:flex;align-items:center;margin-left:auto;gap:8px;font-size:13px;white-space:nowrap}
+#lp-tools button{font:inherit;border-radius:var(--lp-r);color:var(--lp-ink);border:1px solid var(--lp-line);background:white;padding:8px 13px;line-height:18px}
+#lp-tools button:hover,#lp-dialog button:hover{background:#f6f7f8}
+#lp-tools button:disabled{opacity:.45;cursor:default}
+#lp-player{font-size:12px;color:var(--lp-dim);line-height:1.4;display:grid;text-align:right;min-width:0}
+#lp-player span{max-width:9em;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext}
+#lp-player b{font-weight:600;color:var(--lp-color)}
+#lp-player:empty{display:none}
+#lp-dialog{margin:auto;color:var(--lp-ink);background:#fff;width:min(438px,94vw);height:fit-content;max-height:90vh;max-height:90svh;font:inherit;font-size:14px;line-height:1.55;padding:0;border:1px solid var(--lp-line);border-radius:18px;box-shadow:0 16px 80px #16223922;overflow:hidden}
+#lp-dialog:not([open]){display:none}
+#lp-dialog[open]{display:flex;flex-direction:column}
+#lp-dialog::backdrop{background:rgba(33,40,52,.28);backdrop-filter:blur(3px)}
+#lp-dialog .lp-title,#lp-dialog .lp-actions,.lp-row,.lp-entry{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#lp-dialog .lp-title{border-bottom:1px solid var(--lp-line);padding:12px 18px;flex:none}
+#lp-dialog h2{font:inherit;font-size:17px;font-weight:700;letter-spacing:.4px;margin:0}
+#lp-dialog h3,#lp-dialog label{display:block;font:inherit;font-weight:600;margin:0 0 7px}
+#lp-dialog button,#lp-dialog input,#lp-save{font:inherit;border:1px solid var(--lp-line);border-radius:var(--lp-r);background:white;color:var(--lp-ink);margin:0;padding:8px 12px;font-size:13px;line-height:20px;white-space:nowrap;min-width:0}
+#lp-dialog input{user-select:text;-webkit-user-select:text;flex:1;width:100%;font-size:16px;padding:8px 10px}
+#lp-dialog input:focus{outline:2px solid var(--lp-color);outline-offset:1px}
+#lp-dialog button{cursor:pointer;flex-shrink:0}
+#lp-dialog button:disabled{opacity:.52;cursor:default}
+#lp-dialog .lp-primary,#lp-save,#foot #lp-poster,footer #lp-poster{background:var(--lp-solid);border-color:var(--lp-solid);color:#fff;text-decoration:none;cursor:pointer;font-weight:600;white-space:nowrap}
+#lp-dialog .lp-primary:hover,#lp-save:hover,footer #lp-poster:hover{filter:brightness(1.15);color:white;background:var(--lp-solid)}
+#lp-dialog .lp-body{overflow:auto;overscroll-behavior:contain;padding:0 19px;min-height:0}
+#lp-dialog .lp-group{padding:15px 0}
+#lp-dialog .lp-group+.lp-group{border-top:1px solid var(--lp-line)}
+#lp-dialog p,#lp-dialog time{margin:5px 0 0;font-size:12px;line-height:1.65;color:var(--lp-dim)}
+#lp-dialog .lp-row h3{margin-bottom:0}
+#lp-dialog .lp-row p,#lp-dialog time{margin-top:0}
+#lp-dialog .lp-actions{margin-top:8px;justify-content:flex-end}
+#lp-dialog .lp-actions button{flex:1}
+#lp-dialog .lp-info{color:var(--lp-color);font-weight:600}
+#lp-dialog .lp-entry{padding:10px 0;font-size:13px;border-top:1px solid var(--lp-line);overflow-wrap:anywhere}
+#lp-dialog time{white-space:nowrap;font-variant-numeric:tabular-nums}
+#lp-album progress{appearance:none;display:block;width:100%;height:5px;border:0;border-radius:5px;background:#eceef1;color:var(--lp-color);margin:9px 0 11px;overflow:hidden}
+#lp-album progress::-webkit-progress-bar{background:#eceef1}
+#lp-album progress::-webkit-progress-value{background:var(--lp-color);border-radius:5px}
+#lp-album progress::-moz-progress-bar{background:var(--lp-color);border-radius:5px}
+#lp-album :is(h3,#lp-total){font-variant-numeric:tabular-nums}
+#lp-album #lp-total{color:var(--lp-dim);font-size:12px}
+#lp-album .lp-entry span{overflow-wrap:anywhere}
+#lp-album .lp-row{flex-wrap:wrap}
+#lp-album #lp-titles{margin-top:9px}
+#lp-dialog .lp-tags{display:flex;flex-wrap:wrap;gap:6px}
+#lp-dialog .lp-tags span{border:1px solid var(--lp-line);border-radius:7px;padding:4px 8px;font-size:12px;color:var(--lp-color)}
+#lp-dialog #lp-photo{display:block;margin:12px auto;width:100%;max-height:60vh;max-height:60svh;object-fit:contain;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+#lp-dialog .lp-delivery{border-top:1px solid var(--lp-line);padding:12px 15px;text-align:center;flex:none}
+#lp-save{display:block;font-size:14px}
+#lp-dialog .lp-warning{padding:6px 14px;margin:0;text-align:center;color:#994415;background:#fff8ec}
+@media(max-width:520px){
+ body:not(.clean) :is(header,.tools):has(#lp-player:not(:empty)) .brand :is(small,b){display:none}
+ #lp-tools{gap:5px}
+ #lp-tools button{padding:7px 10px}
+ #lp-player{font-size:11px}
+ body:not(.clean) :is(#foot,#controls):has(#lp-poster:not([hidden])){gap:5px;padding-inline:5px}
+ body:not(.clean) #foot:has(#lp-poster:not([hidden])) #controls{width:98vw;padding:0;gap:5px}
+ body:not(.clean) #foot:has(#lp-poster:not([hidden])) :is(button,#reroll,#lp-poster){width:auto;min-width:0;flex:none;padding-inline:clamp(3px,1.55vw,8px);font-size:12px;letter-spacing:0}
+}
+@media(max-width:370px){
+ #lp-tools{gap:4px;font-size:12px}
+ #lp-tools button{padding-inline:7px}
+ body:not(.clean) :is(header,.tools):has(#lp-tools){gap:4px;padding-inline:9px}
+ body:not(.clean) .tools:has(#lp-tools) .brand :is(small,b){display:none}
+ body:not(.clean) header:has(#lp-tools) nav{gap:4px}
+ body:not(.clean) header:has(#lp-tools) nav #history{font-size:12px;line-height:19.5px;padding-inline:6px}
+ body:not(.clean) #foot:has(#lp-poster:not([hidden])) :is(button,#reroll,#lp-poster){padding-inline:3px;font-size:11px}
+ #lp-dialog .lp-body{padding-inline:14px}
+}
+@media(max-height:600px){#lp-tools button{padding-block:4px;min-height:32px}#lp-player{font-size:11px}}
+
+@media(min-width:521px){body:not(.clean) #controls:has(#lp-poster:not([hidden])){width:min(96vw,505px)}}
+@media(max-width:400px) and (min-height:601px){body:not(.clean) #actions:has(#lp-poster){min-height:37.5px}}
+/* 发布版工具栏只占用已有顶栏，纯净模式沿用原布局。 */
+#lp-tools #hub-return{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;align-self:stretch;color:#272d36;text-decoration:none;border:1px solid #e5e7eb;border-radius:9px;padding-inline:12px;background:#fff}
+#lp-tools #hub-return:hover{background:#f4f4f6}
+#lp-tools :is(a,button):focus-visible{outline:2px solid #3869ac;outline-offset:2px}
+#lp-dialog #lp-origin{margin:0 0 16px;padding:10px 12px;font-size:13px;line-height:1.7;color:#272d36;background:#f4f4f6;border-radius:10px;overflow-wrap:anywhere}
+#lp-dialog #lp-notice{font-size:15px;line-height:1.85;white-space:normal;overflow-wrap:anywhere;margin:0;padding:16px 0 20px;color:#272d36}
+body:is(.clean,.capture) :is(.lp-ui,#hub-return,#hub-disclaimer,#lp-notice){display:none!important}
+body:is(.clean,.capture) #lp-dialog::backdrop{display:none!important}
+@media(max-width:680px){
+ body:not(.clean) :is(header,.tools):has(#hub-return){gap:6px;padding-inline:12px}
+ body:not(.clean) :is(header,.tools):has(#hub-return) .brand :is(small,b){display:none}
+ #lp-tools:has(#hub-return){gap:5px}
+ #lp-tools #hub-return,#lp-tools:has(#hub-return) button{padding-inline:9px}
+ body:not(.clean) header:has(#hub-return) nav{gap:5px}
+ body:not(.clean) header:has(#hub-return) nav #history{padding-inline:7px}
+ body:not(.clean) header:has(#hub-return) nav #history svg{display:none}
+}
+@media(max-width:520px){
+ body:not(.clean) :is(header,.tools):has(#hub-return) .brand{font-size:14px;letter-spacing:0;gap:5px;white-space:nowrap}
+ #lp-tools #hub-return,#lp-tools:has(#hub-return) button{padding-inline:8px}
+ body:not(.clean) header:has(nav #hub-return) .brand svg{display:none}
+ body:not(.clean) :is(header,.tools):has(#hub-return):has(#lp-player:not(:empty)) .brand{display:none}
+ body:not(.clean) :is(header,.tools):has(#hub-return):has(#lp-player:not(:empty)) nav{width:100%}
+ #lp-tools:has(#hub-return) #lp-player{max-width:max(64px,18vw);font-size:10px}
+}
+@media(max-width:395px){
+ body:not(.clean) :is(header,.tools):has(#hub-return){gap:4px;padding-inline:9px}
+ #lp-tools #hub-return,#lp-tools:has(#hub-return) button{padding-inline:7px}
+ body:not(.clean) header:has(nav #hub-return) #lp-tools{gap:4px}
+ body:not(.clean) header:has(nav #hub-return) #lp-tools :is(a,button){padding-inline:6px}
+}
+@media(max-width:355px){
+ body:not(.clean) :is(header,.tools):has(#hub-return) .brand svg{display:none}
+ body:not(.clean) :is(header,.tools):has(#hub-return){padding-inline:6px}
+ body:not(.clean) header:has(nav #hub-return) :is(#lp-tools,#history){font-size:12px}
+ body:not(.clean) header:has(nav #hub-return) #lp-tools :is(a,button){padding-inline:4px}
+ #lp-tools #hub-return,#lp-tools:has(#hub-return) button{padding-inline:6px}
+}
+/* 挑战与玩法并列，保留原工具栏高度及录屏布局。 */
+#lp-tools #lp-challenge{color:var(--lp-color);font-weight:600}
+#lp-tools #lp-challenge[aria-pressed="true"]{background:var(--lp-solid);border-color:var(--lp-solid);color:#fff}
+#lp-dialog #lp-challenge-panel{padding:18px 0}
+#lp-dialog .lp-date-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--lp-dim)}
+#lp-dialog #lp-date{display:block;margin:3px 0 16px;font-size:26px;font-weight:700;letter-spacing:.6px;font-variant-numeric:tabular-nums;color:var(--lp-color)}
+#lp-dialog .lp-quotas{display:flex;align-items:center;padding:12px 0;margin:0 0 14px;border-block:1px solid var(--lp-line)}
+#lp-dialog .lp-quotas span{text-align:center;flex:1;font-size:13px}
+#lp-dialog .lp-quotas span+span{border-left:1px solid var(--lp-line)}
+#lp-dialog .lp-quotas b{font-size:19px;margin-right:4px}
+#lp-dialog #lp-challenge-panel .lp-actions{margin-top:16px}
+#lp-dialog #lp-code:disabled{color:var(--lp-dim);background:#f6f7f8}
+@media(max-width:390px){
+ #lp-tools:has(#lp-challenge){gap:4px}
+ #lp-tools:has(#lp-challenge) :is(button,#hub-return){padding-inline:6px}
+}
+@media(max-width:355px){
+ #lp-tools:has(#lp-challenge){font-size:12px}
+ #lp-tools:has(#lp-challenge) :is(button,#hub-return){padding-inline:5px}
+}
+/* 每日挑战与跨玩家双榜，仅出现在独立弹窗。 */
+#lp-dialog .rank-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#lp-dialog .rank-toolbar #lp-date{font-size:23px;margin:0}
+#lp-dialog .rank-caption{color:var(--lp-dim);font-size:12px}
+#lp-dialog #lp-ranks{display:inline-flex;gap:6px;align-items:center;font-weight:600;color:var(--lp-color)}
+#lp-dialog #lp-ranks svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#lp-dialog #lp-role{width:100%;flex:none}
+#lp-dialog #lp-rules{margin:0 0 12px;font-weight:500;font-size:13px}
+#lp-dialog #lp-seed{font:clamp(11px,calc(4.6vw - 3.8px),16px)/20px Consolas,monospace}
+#lp-dialog .lp-quotas{margin:14px 0}
+#lp-dialog #lp-challenge-panel .lp-actions{margin-top:13px}
+#lp-dialog #lp-board{padding:14px 0 18px}
+#lp-dialog #lp-board .rank-toolbar button{padding:5px 10px;font-size:12px}
+#lp-dialog .rank-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:12px;background:#f1f3f6;padding:4px;margin-top:12px}
+#lp-dialog .rank-tabs button{color:var(--lp-dim);background:none;border:0;font-size:14px;font-weight:600}
+#lp-dialog .rank-tabs button[aria-pressed="true"]{background:#fff;color:var(--lp-color);box-shadow:0 1px 4px #22334418}
+#lp-dialog .rank-list{list-style:none;padding:0;margin:8px 0 0;font-variant-numeric:tabular-nums}
+#lp-dialog .rank-list li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:11px 0;border-top:1px solid var(--lp-line);font-size:13px}
+#lp-dialog .rank-list li>b{grid-row:span 2;text-align:center;line-height:26px;border-radius:50%;color:var(--lp-dim);font-weight:500}
+#lp-dialog .rank-list li:nth-child(-n+3)>b{font-weight:700;color:#965818;background:#fff2d2}
+#lp-dialog .rank-list li:nth-child(2)>b{color:#4b6077;background:#e9eef4}
+#lp-dialog .rank-list li:nth-child(3)>b{color:#8b5130;background:#f8e8df}
+#lp-dialog .rank-list strong{font-size:14px;overflow-wrap:anywhere}
+#lp-dialog .rank-list em{font-style:normal;font-weight:700;color:var(--lp-color);font-size:14px;text-align:right;max-width:11em}
+#lp-dialog .rank-list small{grid-column:2/4;color:var(--lp-dim);font-size:12px;overflow-wrap:anywhere}
+#lp-dialog #lp-board-empty{padding:20px 0;text-align:center;font-size:13px}
+#lp-dialog #lp-board-retry{padding:4px 10px;margin-top:6px}
+#lp-dialog #lp-role-error{color:#a3371d}
 </style>
+<meta name="author" content="轮盘人生 · 抖音号 90034877790">
 </head>
 <body>
 <button id="surface" type="button" aria-label="转动轮盘">
@@ -5811,8 +5974,701 @@ dialog.addEventListener('click',ev=>{
 });
 
 // 玩家功能 · 仅接入手玩界面，不接管抽签、剧情或转动计时。
-// 单机干净版：不接每日挑战、排行榜、兑换码、战绩预览与统计脚本，只在本地玩。
-const playerTools={sync(){},reset(){},challengeHistory(){return ''},get unlimited(){return false},get challenge(){return false}};
+const playerTools=(()=>{
+ const AUTHOR_ID = "90034877790";
+ const AUTHOR_WATERMARK = "作者抖音号 "+AUTHOR_ID;
+ // GitHub Actions 每周同步更新三枚 SHA-256 校验值。每局只能兑换一次。
+ const FAN_CODES = new Set(["99a229347362d6b662a8fc405973b51cdcae2276ec1d7e12d4df717e68066bb1","4ed74d3cd22df81e43b372ac0951fe33d9221e814e9859be6b92bb89ddb75c93","f931ebe8137e30849489c4de816c7cd68dcb2bde3059bc6723216ed1bfacd664"]);
+ // 兑换状态跟随本局，不写入存档。
+ const cfg={
+  name:'斗破苍穹',id:'dpcq',head:'.tools',foot:'#foot',status:'status',
+  current:()=>({seed:life.seed,rows:life.rows,over:life.state.ended,busy:mode==='spinning',review:mode==='review',left:session.remaining,used:session.used}),
+  start:seed=>fresh(seed), unlock:()=>{session.limit=Infinity;refresh()},
+  result(){
+   const s=life.state, fires=[...new Set(life.rows.flatMap(r=>r.state.fires))];
+   return {title:s.ending,dead:s.dead,age:s.age,realm:WheelLife.realm(s),identity:s.species||s.clan||s.route,
+    tags:[s.emperor&&'斗帝',s.upper&&s.upperRealm,...fires.map(f=>'异火 · '+f),s.mantra&&'焚诀',s.office],
+    legend:s.emperor,rare:fires.length||s.rank>=9};
+  },
+  caption:r=>WheelTales.deck(r)[r.index].label,
+  impact:(r,a,b)=>a.emperor&&!b.emperor||a.fires.length>b.fires.length||a.upper&&!b.upper?12:fanMainSlot.test(r.slot)?7:fanKeySlots.has(r.slot)?4:0
+ };
+ const key='wheel_dp_save',accent='#b7431a';
+ const params=new URLSearchParams(location.search);
+ const urlClean=['clean','capture'].some(k=>params.getAll(k).includes('1'));
+ const clean=()=>urlClean||document.body.matches('.clean,.capture');
+ const el=id=>document.getElementById('lp-'+id);
+ const text=(id,value)=>{el(id).textContent=value};
+ const tag=(name,value)=>{const node=document.createElement(name);node.textContent=value;return node};
+ const two=v=>String(v).padStart(2,'0');
+ const date=d=>[d.getFullYear(),two(d.getMonth()+1),two(d.getDate())].join('-');
+ const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
+ const stamp=d=>date(d)+' '+[d.getHours(),d.getMinutes(),d.getSeconds()].map(two).join(':');
+ const uniq=xs=>[...new Set(xs.filter(x=>typeof x==='string'&&x.trim()))];
+ const shortenName=value=>Array.from(value.trim()).slice(0,6).join('');
+ let data={nick:'',games:0,endings:[],tags:[],fastest:null},volatile=false;
+ let modal,post,tools,redeemed=false,daily=false,counted=false,lastRow=null,card=null,unlock=false,oldStatus='',notice='';
+ // 旧键只读。合并时保留未识别的字段，损坏的正式档不回写。
+ function read(){
+  if(volatile||clean())return;
+  try{
+   const defaultData={nick:'',games:0,endings:[],tags:[],fastest:null};
+   const load=k=>{
+    const raw=localStorage.getItem(k);
+    if(raw===null)return null;
+    const v=JSON.parse(raw);
+    if(!v||typeof v!=='object'||Array.isArray(v))throw new Error('存档格式错误');
+    for(const f of ['endings','tags'])if(v[f]!=null&&!Array.isArray(v[f]))throw new Error('存档格式错误');
+    return v;
+   };
+   let old=null,current=null;
+   try{old=load('life-wheel.'+cfg.id+'.player.v1')}catch{}
+   try{current=load(key)}catch{volatile=true}
+   if(!old&&!current)return;
+   const savedData={...old,...current};
+   const next={...defaultData,...savedData};
+   next.nick=shortenName(String(next.nick||''));
+   const count=v=>Number.isSafeInteger(v?.games)&&v.games>=0?v.games:0;
+   next.games=Math.max(count(old),count(current));
+   next.tags=uniq([...(current?.tags||[]),...(old?.tags||[])]);
+   const records=new Map();
+   for(const item of [...(current?.endings||[]),...(old?.endings||[])]){
+    const row=typeof item==='string'?{title:item,time:''}:item;
+    if(typeof row?.title!=='string'||!row.title){volatile=true;continue}
+    const prev=records.get(row.title);
+    const first=[prev?.time,row.time].filter(t=>typeof t==='string'&&t).sort()[0]||'';
+    records.set(row.title,{...row,...prev,time:first});
+   }
+   next.endings=[...records.values()];
+   next.fastest=[current?.fastest,old?.fastest].filter(v=>Number.isInteger(v?.rounds)).sort((a,b)=>a.rounds-b.rounds)[0]||null;
+   data=next;
+   if(old&&!volatile&&JSON.stringify(current)!==JSON.stringify(next))localStorage.setItem(key,JSON.stringify(next));
+  }catch{volatile=true}
+ }
+ function write(){
+  if(!volatile&&!clean())try{localStorage.setItem(key,JSON.stringify(data))}catch{volatile=true}
+  el('warning').hidden=!volatile;
+ }
+ // 只有主动开始的挑战才提交，普通局、手动日期种子、录屏及离线单文件均不写入榜单。
+ const ranked=location.origin==='https://wheel-life.pages.dev'||['localhost','127.0.0.1'].includes(location.hostname);
+ const endpoint='/api/challenge?game='+encodeURIComponent(cfg.id);
+ const rankKey='wheel_challenge_browser',roleKey=key+'_challenge_name';
+ let nextRole='',role='',rolls=[],submission=null,board=null,tab='rounds',loadId=0;
+ const validRole=s=>/^[\p{L}\p{N}·_-]{1,6}$/u.test(s)&&/[\p{L}\p{N}]/u.test(s);
+ function browserId(){
+  const get=()=>{
+   let id=localStorage.getItem(rankKey);
+   if(!/^[0-9a-f]{32}$/.test(id||'')){
+    id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+    localStorage.setItem(rankKey,id);
+   }
+   return id;
+  };
+  return navigator.locks?navigator.locks.request(rankKey,get):get();
+ }
+ async function exchange(entry){
+  throw Error('单机版不联网');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  try{
+   const opts={signal:controller.signal,cache:'no-store',credentials:'omit',redirect:'error'};
+   if(entry){
+    const player=await browserId();
+    if(clean())return null;
+    Object.assign(opts,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...entry,player})});
+   }
+   const res=await fetch(endpoint,opts);
+   if(!res.ok)throw Object.assign(Error('请求失败'),{status:res.status});
+   const reply=await res.json();
+   if(entry?.action==='start'){
+    if(reply.game!==cfg.id||reply.day!==entry.day||typeof reply.run!=='string'||!/^[0-9a-f]{24}$/.test(reply.run))throw Error('局号无效');
+    return reply;
+   }
+   if(reply.game!==cfg.id||!Array.isArray(reply.rounds)||!Array.isArray(reply.realm))throw Error('榜单数据无效');
+   return reply;
+  }finally{clearTimeout(timer)}
+ }
+ function scoreState(){
+  text('score-status',!ranked?'本地试玩，不上传成绩。正式网页可参与双榜。':
+   submission?.message||'按浏览器匿名去重，两榜分别保留最佳成绩。');
+  el('board-retry').hidden=!submission?.retry;
+ }
+ function showRanks(){
+  const list=el('board-list'),byRounds=tab==='rounds';
+  el('by-rounds').setAttribute('aria-pressed',String(byRounds));
+  el('by-realm').setAttribute('aria-pressed',String(!byRounds));
+  text('order',byRounds?'按结局盘数排名，重抽不重复计盘。盘数相同时，先比重抽少，再比达成早。':'按最终境界排名。同境界先比盘数多，再比重抽少、达成早。');
+  list.replaceChildren();
+  text('board-date',board?.day||today());
+  if(!board)return;
+  const rows=board[tab].slice(0,10);
+  el('board-empty').hidden=!!rows.length;
+  if(!rows.length)text('board-empty','今天还没有人上榜');
+  rows.forEach((row,i)=>{
+   const item=tag('li',''),count=row.rounds+' 盘';
+   item.append(tag('b',String(i+1)),tag('strong',row.name),tag('em',byRounds?count:row.realm),
+    tag('small',[byRounds?row.realm:count,row.ending,'重抽 '+row.used+' 次'].join(' · ')));
+   list.append(item);
+  });
+ }
+ async function fetchRanks(){
+  const id=++loadId;
+  board=null;showRanks();el('board-empty').hidden=false;
+  text('board-empty',ranked?'正在读取今日排行…':'本地试玩无法查看联网排行');
+  if(!ranked||clean())return;
+  try{
+   const reply=await exchange();
+   if(loadId===id&&!clean()){board=reply;showRanks()}
+  }catch{if(loadId===id)text('board-empty','暂时无法读取榜单，请稍后刷新。')}
+ }
+ async function submit(entry){
+  if(!ranked||clean()||!entry||entry.pending)return;
+  entry.pending=true;entry.retry=false;entry.message='正在核对挑战成绩…';scoreState();
+  try{
+   const result=await exchange(entry.body);
+   if(!result||entry!==submission||clean())return;
+   entry.ok=true;entry.message='已提交成绩，两榜分别保留你的最佳成绩。';
+   if(modal.open&&!el('board').hidden){loadId++;board=result;showRanks()}
+  }catch(error){
+   entry.retry=![409,422,400].includes(error.status);
+   entry.message=error.status===409?'挑战已跨日，未计入今日榜。':entry.retry?'成绩未上传，请检查网络和浏览器存储后重试。':'成绩与服务器复算不一致，未上榜。请刷新后重试。';
+  }finally{
+   entry.pending=false;
+   if(entry===submission&&!clean()){scoreState();sync()}
+  }
+ }
+ function finishChallenge(run){
+  if(!daily||!ranked||clean())return;
+  const [day,attempt]=run.seed.split('~');
+  submission={body:{day,run:attempt,name:role,rounds:run.rows.length,rerolls:rolls.slice(),realm:card.realm,ending:card.title}};
+  submit(submission);
+ }
+ function challengeHistory(){
+  const run=cfg.current();
+  return '挑战记录只读 · 重抽剩 '+(3-run.used)+' / 3 次 · 不可跳转';
+ }
+
+ function identify(){
+  const box=el('player');box.replaceChildren();
+  if(daily||data.nick)box.append(tag('span',daily?role:data.nick));
+  if(el('challenge'))el('challenge').setAttribute('aria-pressed',String(daily));
+  if(daily)box.append(tag('b',cfg.current().seed.slice(0,10)===today()?'今日挑战':'挑战中'));
+ }
+ function reset(){
+  role=nextRole;nextRole='';daily=!!role;rolls=[];submission=null;
+  redeemed=false;counted=unlock=false;lastRow=card=null;
+  if(tools){post.hidden=true;identify();el('photo').removeAttribute('src');el('save').removeAttribute('href')}
+ }
+
+ // 本版图鉴按实际结算字段建表。新版本添加结局或成就时同步维护，不改存档内的原名和时间。
+ const ENDING_TYPES=new Set([
+  "镇守圣渊防线", "携灵法回乡", "开坛传授灵法", "见证苍穹榜留名", "苍穹榜留姓",
+  "丹力溃散，帝路断绝", "带班底退守故地", "封阵保全支脉", "改名远走西北", "免死护住残部，退守边城",
+  "战火中陨落", "惜败萧炎，封入异火广场", "帝炎破阵，封入异火广场", "双帝同寂，火海共封", "逆斩炎帝，魂族新帝君临",
+  "帝躯崩裂，残魂遁走", "放弃冲关，经营坊市", "回乡收徒", "坐镇一城", "回族执掌藏经阁",
+  "与道侣归隐", "留任迦南导师", "与挚友开办商会", "你未能跨过破境大限，将黑戒封存后归乡，不再参与大陆纷争", "终生未破，寿终",
+  "异火焚身", "雷劫轰杀", "毒体失控", "毒力反噬", "回族潜修，传承血脉",
+  "独居深山，繁衍族群", "回乡传授斗气", "开辟兽域，成为一方兽王", "开山立宗，成为一宗之主", "九品丹圣，统御中州丹道",
+  "八品以上丹道泰斗，坐镇丹塔长老席", "雄踞黑角域，自成一代魔枭", "执掌魂殿暗部，伺机再起", "携劫掠秘宝远遁海外，逍遥法外", "与药老共掌星陨阁",
+  "重建药尊者一脉", "传位后裔，归隐祖地", "传功弟子，退隐山林", "留守炎盟，坐镇加玛", "接掌萧族长老席",
+  "执掌迦南内院", "执掌魂殿", "接掌中州联军", "世代镇守古玉", "继任星陨阁阁主",
+  "坐镇乌坦城坊市", "脱离兽群独居", "加入佣兵团", "心魔反噬", "开辟虚空龙岛",
+  "执掌妖凰祖地", "潜修九幽黄泉", "重开吞天蟒祖地", "独占一域，开辟洞府", "封鼎收徒，传承丹术",
+  "分脉授徒", "退居族老，传承族学", "与道侣共建洞府", "以异火开辟炼火宗", "经脉受损，开宗授徒",
+  "坐镇中州，压制魂族", "坐镇萧界，万世传承", "巡守萧界边境", "巡行斗气大陆", "与萧炎并立双帝，重建中州",
+  "开创斗帝家族", "统御万兽", "创立帝宗", "镇守斗气大陆", "执掌萧族帝界",
+  "与药老共立丹宗", "空间崩塌", "冲帝反噬", "遭韩枫反噬", "魂族围杀",
+  "两帝对峙，镇守族界", "帝战休养，守住一域", "你隐姓避世，魂天帝统治中州，再无人敢反抗。", "你率余部归附魂族，魂天帝统治中州，再无人敢反抗。", "魂族反扑",
+  "双帝余波", "留传承，开辟圣境", "败给萧炎", "血祭中州", "八族混战",
+  "古族追讨", "薰儿追讨", "萧炎以帝炎护你穿过位面通道，同赴大千世界无尽火域受其照拂", "代炎帝坐镇天府联盟与炎盟", "旧伤复发",
+  "退居故地", "隐居山林", "不敌强敌", "回归祖地", "归隐潜修",
+  "接掌家族", "与挚友共掌宗门", "成为兽王", "开设丹堂", "退居丹堂",
+  "随炎帝赴大千无尽火域", "开设连城药行", "开辟古龙分岛", "隐入虚空雷池", "重建远古天凰一脉",
+  "闭关妖凰祖地", "另立冥蛇王脉", "重振吞天蟒一族", "沉眠于九幽黄泉", "建立万兽王庭",
+  "开辟兽族秘境", "自立虚空一界", "归隐虚空深处", "开创中州大宗", "闭关宗门秘境",
+  "开辟家族新界", "闭关祖地", "接任掌门", "退守藏经阁", "统领佣兵公会",
+  "经营佣兵客栈", "开创丹道世家", "归乡开药铺", "开创家族新脉", "执掌家族坊市",
+  "自创功法，开坛授徒", "隐居洞府", "另立修炼学院", "回乡开设学堂", "统合蛇人部落",
+  "退守绿洲", "回归祖巢", "划地立禁，独霸一域", "守巢隐居", "重建远古兽族",
+  "重开祖兽秘境"
+ ]);
+ const ACHIEVEMENTS=new Set([
+  "斗帝", "焚诀", "至尊", "下位地至尊", "上位地至尊",
+  "地至尊大圆满", "灵品天至尊", "仙品天至尊", "圣品天至尊", "异火 · 玄黄炎",
+  "异火 · 万兽灵火", "异火 · 阴阳双炎", "异火 · 幽冥毒火", "异火 · 青莲地心火", "异火 · 风怒龙炎",
+  "异火 · 火山石焰", "异火 · 火云水炎", "异火 · 海心焰", "异火 · 陨落心炎", "异火 · 龟灵地火",
+  "异火 · 九龙雷罡火", "异火 · 骨灵冷火", "异火 · 九幽风炎", "异火 · 三千焱炎火", "异火 · 红莲业火",
+  "异火 · 九幽金祖火", "异火 · 八荒破灭焱", "异火 · 生灵之焱", "异火 · 金帝焚天炎", "异火 · 净莲妖火",
+  "异火 · 虚无吞炎", "异火 · 帝炎", "古龙族人", "龙卫统领", "龙族长老",
+  "太上长老", "妖凰族人", "凰卫统领", "妖凰长老", "冥蛇族人",
+  "蛇卫统领", "冥蛇长老", "吞天蟒后裔", "守巢护卫", "古蟒传人",
+  "吞天蟒族老", "一方兽王", "兽域霸主", "万兽盟主", "兽域尊主",
+  "虚空行者", "虚空领主", "空间尊者", "虚空圣者", "宗门客卿",
+  "首席客卿", "护宗尊者", "护宗圣者", "本族修士", "族中执事",
+  "族中长老", "外门弟子", "内门弟子", "真传弟子", "宗门长老",
+  "佣兵", "领队", "副团长", "团长", "药童",
+  "药材执事", "丹坊掌柜", "丹阁阁主", "族中子弟", "族卫统领",
+  "家族供奉", "家族长老", "散修", "洞府主人", "散修盟主",
+  "山主", "学院学员", "学院骨干", "学院导师", "传功长老",
+  "部落族卫", "部落首领", "蛇族长老", "族群成员", "巡山首领",
+  "兽群首领", "一域兽王", "独行魔兽", "洞穴领主", "山脉霸主",
+  "禁地之主", "寻血魔兽", "寻脉者", "祖兽传人", "始祖血裔"
+ ]);
+ function endingType(title){
+  const name=title.split('，止步')[0];
+  if(/^不敌.+/.test(name))return '不敌强敌';
+  if(/^接掌.+，守护族人$/.test(name))return '接掌家族';
+  if(/^与.+共掌宗门$/.test(name))return '与挚友共掌宗门';
+  if(/^与.+归隐$/.test(name))return '与道侣归隐';
+  if(/^统领.+，晋为兽王$/.test(name))return '成为兽王';
+  if(/^.+品炼药师，/.test(name))return name.split('，')[1];
+  if(/^应萧炎之邀共赴大千世界/.test(name))return '随炎帝赴大千无尽火域';
+  return name;
+ }
+ function albumProgress(){
+  const endings=uniq(data.endings.map(v=>endingType(v.title)));
+  const tags=data.tags;
+  return {endings:endings.filter(v=>ENDING_TYPES.has(v)),tags,
+   achievements:tags.filter(v=>ACHIEVEMENTS.has(v)),extra:endings.some(v=>!ENDING_TYPES.has(v))||tags.some(v=>!ACHIEVEMENTS.has(v))};
+ }
+ function collect(run){
+  const result=cfg.result(),n=run.rows.length;
+  result.tags=uniq(result.tags);
+  result.rarity=result.dead&&n<=50?'速通暴毙':result.legend?'传奇':result.rare?'稀有':'常规';
+  read();
+  if(!counted){data.games++;counted=true}
+  const type=endingType(result.title);
+  unlock=!data.endings.some(x=>endingType(x.title)===type);
+  const time=stamp(new Date());
+  if(!data.endings.some(x=>x.title===result.title))data.endings.unshift({title:result.title,time});
+  if(result.dead&&(!data.fastest||n<data.fastest.rounds))data.fastest={rounds:n,title:result.title,time};
+  data.tags=uniq([...data.tags,...result.tags]);
+  write();card=result;lastRow=run.rows.at(-1);
+ }
+ function clearNotice(){
+  const status=document.getElementById(cfg.status);
+  if(notice&&status.textContent===notice)status.textContent=oldStatus;
+  notice='';
+ }
+ function sync(){
+  if(!tools||clean())return;
+  const run=cfg.current();
+  el('play').disabled=el('book').disabled=!!run.busy;if(el('challenge'))el('challenge').disabled=false;
+  post.hidden=!!(run.busy||run.review||!run.over);
+  clearNotice();
+  if(daily&&!run.busy){
+   if(run.used>rolls.length)rolls.push(run.rows.length);
+   if(!run.over)document.getElementById(cfg.status).textContent=(run.rows.length?'第 '+run.rows.length+' 盘':'点击轮盘开始')+' · 重抽剩 '+(3-run.used)+' / 3 次 · 不可跳转';
+  }
+  if(post.hidden)return;
+  if(lastRow!==run.rows.at(-1)){collect(run);finishChallenge(run)}
+  if(unlock||daily){
+   const status=document.getElementById(cfg.status);
+   oldStatus=status.textContent;
+   notice='解锁新结局 · 本局结束'+(redeemed?' · 无限重抽':run.left?' · 重抽剩 '+run.left+' 次':'');
+   if(daily){
+    const message=!ranked?'本地试玩':submission?.pending?'正在提交成绩':submission?.ok?'已提交 · 挑战内看榜':'未提交 · 挑战内查看';
+    notice=(unlock?'解锁新结局':'挑战结束')+' · '+message;
+   }
+   status.textContent=notice;
+  }
+ }
+ function open(panel,title){
+  if(clean()||cfg.current().busy)return;
+  text('title',title);
+  for(const id of ['settings','challenge-panel','board','album','preview','notice'])el(id).hidden=panel!==id;
+  el('delivery').hidden=panel!=='preview';
+  el('origin').hidden=panel!=='notice';
+  el('warning').hidden=!volatile;
+  if(!modal.open)modal.showModal();el('body').scrollTop=0;
+ }
+ function showQuotaInfo(){
+  el('use').disabled=el('code').disabled=daily||redeemed;
+  el('code').placeholder=daily?'挑战局不可兑换':'请输入暗号';
+  text('use',daily?'已禁用':'兑换');
+  if(daily){text('code-msg','挑战局限 3 次重抽，不能使用粉丝暗号。');return}
+  text('code-msg',redeemed?'本局已兑换，可无限重抽，已重抽 '+cfg.current().used+' 次。新局恢复 10 次。':'兑换后本局可无限重抽，跳转次数不变。每局限兑一次。');
+ }
+ function settings(){
+  read();identify();
+  el('nick').value=data.nick;el('saved').hidden=true;
+  text('start',daily?'另开普通局':'指定种子开局');
+  el('seed').value=cfg.current().seed;
+  text('seed-msg',daily?'完整种子可复现未重抽的路线。指定种子会退出挑战，另开普通局。':'同版本、同种子可复现原始对局。开局会替换当前进度。');
+  el('code').value='';showQuotaInfo();open('settings','玩法');
+ }
+ function album(){
+  read();identify();
+  const stats=albumProgress();
+  text('count','已解锁结局 '+stats.endings.length+' / '+ENDING_TYPES.size);
+  text('total','累计 '+data.games+' 局');
+  text('achievements','高光成就 '+stats.achievements.length+' / '+ACHIEVEMENTS.size);
+  el('extra').hidden=!stats.extra;
+  for(const [id,amount,total] of [['end-meter',stats.endings.length,ENDING_TYPES.size],['tag-meter',stats.achievements.length,ACHIEVEMENTS.size]]){
+   el(id).max=total;el(id).value=amount;
+  }
+  const f=data.fastest;
+  text('fast',f?'最快暴毙 · 第 '+f.rounds+' 盘 · '+f.title:'最快暴毙 · 暂无死亡纪录');
+  el('tags').replaceChildren(...stats.tags.map(v=>tag('span',v)));
+  if(!data.tags.length)el('tags').append(tag('p','结算后收录本局获得的成就。'));
+  const list=el('ends');list.replaceChildren();
+  for(const v of data.endings){
+   const item=tag('div','');item.className='lp-entry';
+   item.append(tag('span',v.title),tag('time',v.time));list.append(item);
+  }
+  if(!data.endings.length)list.append(tag('p','完成第一局后，这里会记录你的结局。'));
+  open('album','结局图鉴与成就');
+ }
+ function saveName(){
+  if(clean())return;
+  read();data.nick=el('nick').value=shortenName(el('nick').value);write();identify();
+  text('saved',data.nick?'昵称已更新':'已恢复原称呼');el('saved').hidden=false;
+ }
+ // 北京时间零点切换下一局及榜单，进行中的挑战保留原种子。
+ let midnightTimer;
+ function refreshDate(){
+  clearTimeout(midnightTimer);
+  if(clean())return;
+  const seed=today(),previous=el('date').dateTime;
+  if(daily)identify();
+  if(!modal.open||el('challenge-panel').hidden&&el('board').hidden)return;
+  text('date',seed);el('date').dateTime=seed;
+  if(!el('board').hidden&&previous&&seed!==previous)fetchRanks();
+  const sameDay=daily&&cfg.current().seed.slice(0,10)===seed;
+  text('daily',starting?'正在开局…':sameDay?'重新挑战':'开始挑战');
+  text('replace',sameDay?'重新挑战保留今日默认开局，后续重新随机。当前进度将被替换。':'开始挑战会替换当前进度，跨日结局不计入新榜。');
+  midnightTimer=setTimeout(refreshDate,86400000-(Date.now()+28800000)%86400000+50);
+ }
+ function challenge(){
+  if(clean()||cfg.current().busy)return;
+  read();identify();
+  if(!modal.open||el('board').hidden){
+   let saved='';
+   try{saved=localStorage.getItem(roleKey)||''}catch{}
+   el('role').value=role||(validRole(saved)?saved:'');
+   el('role-error').hidden=true;
+  }
+  open('challenge-panel','今日挑战');scoreState();refreshDate();
+ }
+ let starting=null;
+ function cancelStart(){
+  starting=null;el('daily').disabled=el('role').disabled=el('ranks').disabled=false;
+ }
+ async function begin(challenge){
+  if(starting||clean()||cfg.current().busy||!modal.open)return;
+  let seed=challenge?today():el('seed').value.trim();
+  if(!seed||Array.from(seed).length>64){text('seed-msg','请输入 1 至 64 字的种子。');el('seed').focus();return}
+  if(!challenge&&shortenName(el('nick').value)!==data.nick)saveName();
+  if(challenge){
+   const name=el('role').value.trim();
+   if(!validRole(name)){
+    text('role-error','请取 1～6 字的角色名，可用汉字、字母、数字、间隔号、短横线和下划线。');
+    el('role-error').hidden=false;el('role').focus();return;
+   }
+   const request={};
+   starting=request;el('daily').disabled=el('role').disabled=el('ranks').disabled=true;
+   text('daily','正在开局…');el('role-error').hidden=true;
+   try{
+    // 联网局使用服务端分配的局号，离线练习也独立随机，但不能提交成绩。
+    const run=ranked?(await exchange({action:'start',day:seed}))?.run:
+     Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+    if(starting!==request||clean()||!modal.open||el('challenge-panel').hidden)return;
+    if(!run||seed!==today())throw Error('已换日');
+    seed+='~'+run;
+   }catch(error){
+    if(starting===request&&modal.open){
+     text('role-error',error.status===409||seed!==today()?'日期已变更，请重新开始。':'联网开局失败，原进度已保留。请检查网络和浏览器存储后重试。');
+     el('role-error').hidden=false;
+    }
+    return;
+   }finally{
+    if(starting===request){cancelStart();refreshDate()}
+   }
+   nextRole=name;
+   try{localStorage.setItem(roleKey,name)}catch{}
+  }
+  modal.close();cfg.start(seed);identify();showQuotaInfo();
+ }
+ async function copy(){
+  if(clean())return;
+  const input=el('seed'),seed=cfg.current().seed;
+  input.value=seed;input.focus();input.select();input.setSelectionRange(0,seed.length);
+  let ok=false;
+  try{await navigator.clipboard.writeText(seed);ok=true}
+  catch{try{ok=document.execCommand('copy')}catch{}}
+  text('seed-msg',ok?'已复制本局种子。':'已选中本局种子，请长按或按 Ctrl+C 复制。');
+ }
+ let validating=false;
+ async function redeem(){
+  if(daily||validating||redeemed||clean()||cfg.current().busy)return;
+  const input=el('code').value.trim().toUpperCase();
+  if(!/^[A-HJ-NP-Z2-9]{8}$/.test(input)){text('code-msg','暗号不正确，请核对后重试。');return}
+  const session=cfg.current().rows;
+  validating=true;
+  let digest;
+  try{
+   const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input));
+   digest=Array.from(new Uint8Array(raw),x=>x.toString(16).padStart(2,'0')).join('');
+  }catch{
+   text('code-msg','请用新版浏览器打开 HTTPS 网页或本地 HTML 后兑换。');return;
+  }finally{validating=false}
+  if(daily||redeemed||clean()||cfg.current().busy||session!==cfg.current().rows||!modal.open||el('settings').hidden)return;
+  if(!FAN_CODES.has(digest)){text('code-msg','暗号不正确，请核对后重试。');return}
+  redeemed=true;cfg.unlock();el('code').value='';showQuotaInfo();sync();
+ }
+ // 只从当前分支的已结算盘中挑选转折。相同优先级取分布更开的事件。
+ function highlights(rows){
+  const ranked=rows.map((r,i)=>{
+   const a=r.state||r.snapshot,prev=rows[i-1],b=r.before||prev?.state||prev?.snapshot||a;
+   const score=cfg.impact(r,a,b)+(a.rank>b.rank?2:0)+(a.ward<b.ward?3:0);
+   return {i,r,score,key:r.title||r.topic};
+  });
+  const selected=[ranked[0],ranked.at(-1)].filter((v,i,a)=>a.indexOf(v)===i);
+  while(selected.length<Math.min(5,rows.length)){
+   let best,top=-Infinity;
+   for(const item of ranked){
+    if(selected.includes(item))continue;
+    const gap=Math.min(...selected.map(v=>Math.abs(v.i-item.i)));
+    const weight=item.score+Math.min(5,16*gap/rows.length)-(selected.some(v=>v.key===item.key)?7:0);
+    if(weight>top){top=weight;best=item}
+   }
+   selected.push(best);
+  }
+  return selected.sort((a,b)=>a.i-b.i);
+ }
+ function drawCard(run,c){
+  const canvas=document.createElement('canvas');canvas.width=750;canvas.height=1200;
+  const g=canvas.getContext('2d'),ink='#1c2635',muted='#5b6779',line='#e1e6ec';
+  const family='"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif';
+  const font=(size,weight)=>{g.font=weight+' '+size+'px '+family};
+  const width=s=>g.measureText(s).width;
+  function print(s,x,y,size,max,color=ink,weight=500,align='left',min=15){
+   s=String(s??'');font(size,weight);
+   while(size>min&&width(s)>max)font(--size,weight);
+   g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y,max);
+  }
+  function wrap(str,max){
+   const lines=[];let part='';
+   for(const ch of str){
+    if(part&&width(part+ch)>max){lines.push(part);part=''}
+    part+=ch;
+   }
+   if(part)lines.push(part);
+   return lines;
+  }
+  function stroke(x,y,X,Y,color=line,w=2){
+   g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();
+  }
+  function rect(x,y,w,h,r,fill){
+   g.fillStyle=fill;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();
+  }
+  function dot(x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+  function wheel(x,y,r){
+   g.save();g.translate(x,y);g.scale(r/90,r/90);
+   dot(0,0,90,accent+'0c');dot(0,0,80,'#fff');
+   for(let i=0;i<48;i++){
+    stroke(0,-83,0,i%6?-86:-90,i%6?accent+'55':accent,1.75);
+    g.rotate(Math.PI/24);
+   }
+   g.rotate(-Math.PI/8);
+   for(const opacity of ['ed','2a','16','35','19','30','15','44']){
+    g.fillStyle=accent+opacity;g.beginPath();g.moveTo(0,0);g.arc(0,0,75,-Math.PI/2+.02,-Math.PI/4-.02);g.fill();g.rotate(Math.PI/4);
+   }
+   dot(0,0,22,'#fff');dot(0,0,12,accent);dot(0,0,5,'#fff');
+   g.rotate(Math.PI/8);g.fillStyle=ink;g.beginPath();g.moveTo(-9,-94);g.lineTo(9,-94);g.lineTo(0,-70);g.fill();g.restore();
+  }
+  g.fillStyle='#fff';g.fillRect(0,0,750,1200);
+  rect(50,50,7,32,3,accent);
+  print(cfg.name+'轮盘人生  '+document.title.match(/\d+(?:\.\d+)+/)?.[0],72,67,26,380,ink,700);
+  print([daily&&'今日挑战',daily?role:data.nick].filter(Boolean).join('  ·  ')||'本局战绩',700,67,22,245,muted,500,'right');
+  stroke(50,111,700,111);
+  const badge=c.rarity==='速通暴毙'?'#af3a21':c.rarity==='传奇'?'#996315':c.rarity==='稀有'?accent:'#47576c';
+  const badgeW=c.rarity.length*22+36;
+  rect(50,148,badgeW,40,20,badge+'13');
+  print(c.rarity,50+badgeW/2,169,21,badgeW-18,badge,700,'center');
+  print('最终结局',65+badgeW,169,20,165,muted);
+  wheel(608,231,89);
+  let size=54,lines;
+  do{font(size,800);lines=wrap(c.title,448);if(lines.length<=2)break;size-=2}while(size>=26);
+  if(lines.length===2){
+   const split=c.title.search(/[，、·]/);
+   if(split>0&&split<c.title.length-1){
+    const parts=[c.title.slice(0,split+1),c.title.slice(split+1)];
+    if(parts.every(s=>width(s)<=448))lines=parts;
+   }else{
+    const chars=Array.from(c.title),mid=Math.ceil(chars.length/2);
+    lines=[chars.slice(0,mid).join(''),chars.slice(mid).join('')];
+   }
+  }
+  lines.forEach((s,i)=>print(s,49,255+(i-(lines.length-1)/2)*(size+8),size,448,ink,800));
+  rect(48,341,654,125,18,'#f5f7fa');
+  stroke(358,368,358,438,'#dbe1ea');stroke(529,368,529,438,'#dbe1ea');
+  print('最终境界',72,376,19,250,muted);
+  print(c.realm||c.identity,72,424,30,264,ink,700);
+  print('年龄',385,376,19,115,muted);
+  print(c.age==null?'—':c.age+' 岁',385,424,28,126,ink,700);
+  print('经历',556,376,19,115,muted);
+  print(run.rows.length+' 盘',556,424,28,122,ink,700);
+  print([c.identity,c.detail].filter(Boolean).join('   /   '),51,508,23,648,ink,600);
+  const tags=c.tags.length?c.tags:['本局未获得高光成就'];
+  let tagSize=22;
+  for(;tagSize>=16;tagSize--){
+   font(tagSize,500);lines=[];
+   for(const tag of tags){
+    const merged=lines.at(-1)+'   ·   '+tag;
+    if(lines.length&&width(merged)<=646)lines[lines.length-1]=merged;
+    else lines.push(tag);
+   }
+   if(lines.length<=2)break;
+  }
+  if(lines.length>2)lines=[lines[0],lines[1]+' …'];
+  lines.forEach((s,i)=>print(s.trim(),51,550+30*i,tagSize,648,c.tags.length?accent:muted));
+  stroke(50,615,700,615);
+  print('关键转折',50,662,26,240,ink,700);
+  print(daily?'挑战重抽 '+run.used+' / 3 次':run.used?'重抽 '+run.used+' 次':'全程未重抽',700,662,19,250,muted,500,'right');
+  const list=highlights(run.rows),dy=295/Math.max(1,list.length-1);
+  stroke(63,722,63,1017,line,3);
+  list.forEach(({r,key,i},k)=>{
+   const y=722+dy*k,final=k===list.length-1;
+   dot(63,y,11,'#fff');dot(63,y,final?9:7,accent);if(!final)dot(63,y,3,'#fff');
+   print('第 '+(i+1)+' 盘',89,y,19,104,muted);
+   print(key,202,y,21,183,muted);
+   print(cfg.caption(r),699,y,24,303,final?accent:ink,700,'right');
+  });
+  stroke(50,1066,700,1066);
+  print('结局图鉴 '+albumProgress().endings.length+' / '+ENDING_TYPES.size,50,1106,20,320,ink,600);
+  print(AUTHOR_WATERMARK,700,1106,20,315,muted,500,'right');
+  font(18,500);const seedLines=wrap('Seed   '+run.seed,648);
+  seedLines.forEach((s,i)=>print(s,50,1150+i*23,18,650,muted));
+  return canvas.toDataURL('image/png');
+ }
+ function poster(){
+  const run=cfg.current();
+  if(clean()||run.busy||run.review||!run.over||!card)return;
+  read();
+  const img=drawCard(run,card);
+  el('photo').src=el('save').href=img;
+  el('save').download=cfg.name+'轮盘人生_'+card.title.replace(/[\\/:*?"<>|]/g,'_')+'.png';
+  open('preview','本局战绩');
+ }
+ function mount(){
+  if(tools||clean())return;
+  read();
+  tools=tag('div','');tools.id='lp-tools';tools.className='lp-ui';
+  tools.innerHTML='<div id="lp-player" aria-live="polite"></div><button id="lp-play" type="button" aria-haspopup="dialog">玩法</button><button id="lp-book" type="button" aria-haspopup="dialog">图鉴</button>';
+  tools.insertAdjacentHTML('beforeend','<button id="hub-disclaimer" type="button" aria-haspopup="dialog" aria-controls="lp-dialog">声明</button>');
+  const base=params.get('from')==='root'?'../':'./';
+  tools.addEventListener('keydown',event=>event.stopPropagation());
+  tools.querySelector('#hub-disclaimer').onclick=()=>open('notice','非商用同人免责声明');
+  document.querySelector(cfg.head).append(tools);
+  post=tag('button','生成战绩图');post.type='button';post.hidden=true;post.id='lp-poster';post.className='lp-ui';post.setAttribute('aria-haspopup','dialog');
+  document.querySelector(cfg.foot).append(post);
+  modal=tag('dialog','');modal.id='lp-dialog';modal.className='lp-ui';modal.setAttribute('aria-labelledby','lp-title');
+  modal.innerHTML=`<div class="lp-title"><h2 id="lp-title">玩法</h2><button type="button" id="lp-close" aria-label="关闭弹窗">关闭</button></div>
+<p class="lp-warning" id="lp-warning" hidden>本地存储不可用，战绩与昵称仅在当前页面有效。</p>
+<div class="lp-body" id="lp-body">
+ <p id="lp-notice" hidden>本站为粉丝自制纯文字同人互动工具，完全免费且无任何商业盈利。所涉作品世界观、角色及设定版权均归原作者及版权方所有。如涉及侵权，请联系抖音号 90034877790，核实后立即删除。</p>
+ <p id="lp-origin" hidden></p>
+ <section id="lp-challenge-panel" hidden>
+  <div class="rank-toolbar">
+   <div><div class="rank-caption">今日开局 · 北京零点更新</div><time id="lp-date" aria-live="polite"></time></div>
+   <button type="button" id="lp-ranks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 1 1-12 0V3ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 2v5m-5 2h10"/></svg>今日排行</button>
+  </div>
+  <div class="lp-quotas"><span><b>3</b> 次重抽</span><span>仅限当前盘</span><span>禁止跳转</span></div>
+  <p class="lp-info" id="lp-rules">同一天默认开局相同，之后的剧情每局随机。开局属性也能重抽，和后续共用 3 次，仍可能抽中原选项。</p>
+  <label for="lp-role">挑战角色名</label>
+  <input id="lp-role" autocomplete="off" spellcheck="false" placeholder="1～6 字，将在榜单公开">
+  <p id="lp-role-error" role="alert" hidden></p>
+  <p>本局记录只能查看，不能使用粉丝暗号。结局自动参榜，公开角色名、盘数、境界、结局和重抽次数。</p>
+  <p class="lp-info" id="lp-score-status" role="status"></p>
+  <button type="button" id="lp-board-retry" hidden>重新提交</button>
+  <p id="lp-replace">开始挑战会替换当前进度。</p>
+  <div class="lp-actions"><button id="lp-cancel" type="button">取消</button><button id="lp-daily" type="button" class="lp-primary">开始挑战</button></div>
+ </section>
+ <section id="lp-board" hidden>
+  <div class="rank-toolbar"><button type="button" id="lp-back-daily">返回挑战</button><span class="rank-caption" id="lp-board-date"></span><button type="button" id="lp-reload">刷新</button></div>
+  <div class="rank-tabs" role="group" aria-label="选择榜单">
+   <button type="button" id="lp-by-rounds" aria-pressed="true">有效盘数榜</button>
+   <button type="button" id="lp-by-realm" aria-pressed="false">最终境界榜</button>
+  </div>
+  <p id="lp-order"></p>
+  <p id="lp-board-empty" role="status"></p>
+  <ol class="rank-list" id="lp-board-list"></ol>
+  <p>每天北京时间零点换榜。每款轮盘独立排名，同一浏览器在每个榜只保留最佳成绩，展示前 10 名。</p>
+ </section>
+ <div id="lp-settings">
+  <div class="lp-group">
+   <label for="lp-nick">玩家昵称</label>
+   <div class="lp-row"><input id="lp-nick" placeholder="最多 6 字，留空沿用原称呼" autocomplete="off"><button type="button" id="lp-apply">保存</button></div>
+   <p id="lp-saved" class="lp-info" role="status" hidden></p>
+  </div>
+  <div class="lp-group">
+   <label for="lp-seed">本局种子</label>
+   <input id="lp-seed" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="输入 1 至 64 字的种子" dir="ltr">
+   <div class="lp-actions"><button type="button" id="lp-copy">复制本局种子</button><button type="button" id="lp-start">指定种子开局</button></div>
+   <p id="lp-seed-msg" role="status">指定种子开局会替换当前进度。</p>
+  </div>
+  <div class="lp-group">
+   <label for="lp-code">粉丝群暗号</label>
+   <div class="lp-row"><input id="lp-code" placeholder="请输入暗号" autocapitalize="characters" autocomplete="off" spellcheck="false"><button type="button" id="lp-use">兑换</button></div>
+   <p id="lp-code-msg" role="status"></p>
+  </div>
+ </div>
+ <div id="lp-album" hidden>
+  <div class="lp-group"><div class="lp-row"><h3 id="lp-count"></h3><span id="lp-total"></span></div>
+   <progress id="lp-end-meter" aria-labelledby="lp-count"></progress>
+   <p id="lp-fast"></p><p>每局首次结算计 1 局。重抽后达成的新结局也会收录。</p><p>结局按类型计数。同一死因在不同境界只算一次，详细记录都保留。</p>
+   <p id="lp-extra" hidden>旧版独有的记录仍保留，不计入本版进度。</p></div>
+  <div class="lp-group"><h3 id="lp-achievements"></h3>
+   <progress id="lp-tag-meter" aria-labelledby="lp-achievements"></progress>
+   <div id="lp-tags" class="lp-tags"></div></div>
+  <div class="lp-group"><h3>结局与首次达成时间</h3><div id="lp-ends"></div></div>
+ </div>
+ <div id="lp-preview" hidden><img id="lp-photo" alt="本局战绩图"></div>
+</div>
+<div id="lp-delivery" class="lp-delivery" hidden><a id="lp-save" download>保存图片</a><p>手机端可长按图片保存到相册，发群里晒战绩</p></div>`;
+  document.body.append(modal);
+  text('origin','作者抖音号 '+AUTHOR_ID+' · 游戏免费。请通过该账号核对更新链接。');
+  identify();
+  el('play').onclick=settings;el('book').onclick=album;post.onclick=poster;
+  el('cancel').onclick=el('close').onclick=()=>{cancelStart();modal.close()};el('apply').onclick=saveName;
+  modal.addEventListener('close',()=>{if(!modal.open){cancelStart();clearTimeout(midnightTimer)}});
+  window.addEventListener('focus',refreshDate);
+  window.addEventListener('pageshow',refreshDate);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDate()});
+  el('nick').oninput=e=>{if(!e.isComposing){el('nick').value=Array.from(el('nick').value).slice(0,6).join('');el('saved').hidden=true}};
+  el('ranks').onclick=()=>{
+   if(clean())return;
+   open('board',cfg.name+' · 今日前十');refreshDate();fetchRanks();
+  };
+  el('back-daily').onclick=challenge;
+  el('reload').onclick=fetchRanks;
+  el('board-retry').onclick=()=>submit(submission);
+  el('by-rounds').onclick=()=>{tab='rounds';showRanks()};
+  el('by-realm').onclick=()=>{tab='realm';showRanks()};
+  el('role').oninput=()=>{el('role-error').hidden=true};
+  el('daily').onclick=()=>begin(true);el('start').onclick=()=>begin(false);
+  el('copy').onclick=copy;el('use').onclick=redeem;
+  modal.addEventListener('click',e=>{
+   if(e.target!==modal)return;
+   const b=modal.getBoundingClientRect();
+   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close();
+  });
+  modal.addEventListener('keydown',e=>{
+   e.stopPropagation();
+   if(e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT')return;
+   e.preventDefault();
+   if(!e.repeat)({'lp-role':()=>begin(true),'lp-nick':saveName,'lp-code':redeem,'lp-seed':()=>begin(false)})[e.target.id]?.();
+  });
+ }
+ if(!urlClean){
+  mount();
+  new MutationObserver(()=>{
+   if(clean()){modal?.close();clearNotice()}
+   else {mount();sync()}
+  }).observe(document.body,{attributes:true,attributeFilter:['class']});
+ }
+ return {reset,sync,challengeHistory,get unlimited(){return !daily&&redeemed},get challenge(){return daily}};
+})();
 showDeck();refresh();
 new ResizeObserver(()=>{drawFace(baseCanvas);if(winner>=0)drawFace(topCanvas,winner);paint(shown?entry.after:life.state,shown)}).observe(face);
 
