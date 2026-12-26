@@ -1274,8 +1274,7 @@ const Beyond=(()=>{
  const routes={无尽火域:'万火丹台',武境:'祖符试炼台',牧府:'大罗天域论道',神兽之原:'化龙池洗礼',丹道游历:'大千丹阁'};
   function* journey(s,parent,h){
   if(!h||!hook(s))throw Error('飞升缺少前置');
-  const short=s.ascendRound>85||s.coKill||s.sealResult;
-  const length=short?(s.ascendRound>95?10:12):(s.triad||s.pill>=6?20:18),route=h.route;
+  const length=s.triad||s.pill>=6?20:18,route=h.route;
   const option=(label,scene,extra={},w=1)=>({label,w,f:{scene,...extra},desc:scene});
   const wheel=(id,title,options)=>({id:'upper'+id,title,options,parent,why:h.reason});
   const move=(label,scene,years,merit=0,extra={},w=1)=>option(label,scene,{dt:years,set:{upperMerit:(s.upperMerit||0)+merit,...extra}},w);
@@ -1287,9 +1286,7 @@ const Beyond=(()=>{
   let row=yield wheel('Convert','斗气转灵力',arrivals);parent=row.round;
   const later=Math.max(30,37-s.year)+180;
   const stages=['Passage','School','Tribulation','Hunt','Craft','Relic','Body','Feud','Guide','Siege','Heaven','Treaty','LastStand','Vows','Duel','Ancestral','Sacred','Tianbang','Dominion','Era'];
-  const selected=length===20?stages:length===18?stages.filter(k=>!['Relic','Duel'].includes(k)):
-   length===12?['Passage','School','Tribulation','Hunt','Body','Front','Guide','Siege','LastStand','Vows','Duel','Era']:
-   ['Passage','School','Tribulation','Hunt','Body','Front','Guide','LastStand','Vows','Era'];
+  const selected=length===20?stages:stages.filter(k=>!['Relic','Duel'].includes(k));
   for(const id of selected){
    const prior=s.upperRealm;
    const rise=(from,to,label,story,dt,merit=2)=>prior===from?move(label,story,dt,merit,{upperRealm:to},3):null;
