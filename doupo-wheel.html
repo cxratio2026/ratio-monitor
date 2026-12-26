@@ -1258,14 +1258,18 @@ const Beyond=(()=>{
  const packTitle=s=>trainingCards(s).find(c=>c.title)?.title||(s.species?'兽域旧迹':'山道来信');
  const yanEmperor=s=>!!s.yanEmperor||s.year>=22&&!s.yanDead&&!s.ringOwner&&!s.clanSafe&&!s.ownEmpire&&!s.otherEmperor&&!s.takenPill&&!s.sealedJade&&s.order!=='魂帝统治';
  function hook(s){
-  if(!s.emperor||s.dead||s.ended||s.sacrifice||s.watchClan||s.guardXiao||s.ascendRound<45)return null;
-  if(s.ringOwner&&!s.clanSafe&&!s.ownEmpire&&!s.ringResolved)return null;
-  if(yanEmperor(s)&&s.oath&&s.yanFriend&&!s.hall&&!s.enmity)return {route:'无尽火域',reason:'和萧炎的生死之约'};
-  if(s.species&&(s.minTier>=4||s.flags.includes('龙凰血脉')||s.skills.length>=3))return {route:'神兽之原',reason:s.species+'血脉进阶'};
-  if(s.pill>=4||s.mantra&&s.fires.length)return {route:!yanEmperor(s)||s.enmity||s.hall?'丹道游历':'无尽火域',reason:s.pill>=4?'炼丹师的丹道传承':'焚诀与已收服的异火'};
-  if(s.riftTrace||s.riftKey)return {route:'牧府',reason:'冲帝前发现的位面裂隙'};
-  if(s.skills.length>=3)return {route:'武境',reason:'三门以上斗技的修习记录'};
-  return null;
+  if(!s.emperor||s.dead||s.ended||s.sacrifice||s.watchClan||s.guardXiao)return null;
+  const settled=s.ascendRound>=45&&!(s.ringOwner&&!s.clanSafe&&!s.ownEmpire&&!s.ringResolved);
+  if(settled){
+   if(yanEmperor(s)&&s.oath&&s.yanFriend&&!s.hall&&!s.enmity)return {route:'无尽火域',reason:'和萧炎的生死之约'};
+   if(s.species&&(s.minTier>=4||s.flags.includes('龙凰血脉')||s.skills.length>=3))return {route:'神兽之原',reason:s.species+'血脉进阶'};
+   if(s.pill>=4||s.mantra&&s.fires.length)return {route:!yanEmperor(s)||s.enmity||s.hall?'丹道游历':'无尽火域',reason:s.pill>=4?'炼丹师的丹道传承':'焚诀与已收服的异火'};
+   if(s.riftTrace||s.riftKey)return {route:'牧府',reason:'冲帝前发现的位面裂隙'};
+   if(s.skills.length>=3)return {route:'武境',reason:'三门以上斗技的修习记录'};
+  }
+  // 无论此前走过哪条路，成帝之后都留有一条飞升大千世界的路。
+  if(s.species)return {route:'神兽之原',reason:s.species+'血脉感应'};
+  return {route:'武境',reason:'界外灵力的牵引'};
  }
  const routes={无尽火域:'万火丹台',武境:'祖符试炼台',牧府:'大罗天域论道',神兽之原:'化龙池洗礼',丹道游历:'大千丹阁'};
  function* journey(s,parent,h){
@@ -2394,16 +2398,11 @@ function* afterThrone(s,parent){
    buff('保留异火本源',{ward:2},4),buff('融火反噬',{scars:1},2)
   ],parent,'斗帝、焚诀与多种异火，帝境专属融合')
  }
- const hook=X.hook(s),departure=hook?o('追溯界外源气',{next:'upper'},9,'追查'+hook.reason):finish('巡行斗气大陆',6);
+ const hook=X.hook(s);
  const destination=yield q('throne','斗帝去向',[
-  departure,
-  hook&&s.sealResult&&s.year===22&&o('与萧炎探路',{next:'upper',jump:37,set:{travelYan:true}},7,'沿战后盟约探路'),
-  s.coKill&&finish('与萧炎并立双帝，重建中州',5),
-  finish('开创斗帝家族',2),finish(B(s)?'统御万兽':'创立帝宗',2),finish('镇守斗气大陆',2),
-  s.lover&&hook&&o('携道侣探路',{next:'upper',set:{together:true}},4,'循先前的线索同行'),
-  s.clan==='萧族'&&finish('执掌萧族帝界',3),
-  s.yaoRestored&&s.disciple&&!s.hall&&finish('与药老共立丹宗',3)
- ],parent,'依一生所学与羁绊决定余生');
+  o('追溯界外源气',{next:'upper'},3,'追查'+hook.reason+'，跨过位面通道，踏入大千世界'),
+  o('循位面裂缝飞升',{next:'upper'},1,'斗帝之躯撕开位面裂缝，一步踏入大千世界')
+ ],parent,'斗帝不是终点：跨过位面通道，去大千世界');
  if(destination.f.next==='upper')yield* X.journey(s,destination.round,hook);
 }
 function* emperor(s,parent){
