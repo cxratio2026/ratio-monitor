@@ -317,7 +317,7 @@ body:is(.clean,.capture) #lp-dialog::backdrop{display:none!important}
 <div id="status" aria-live="polite"></div>
 <footer id="foot">
  <button id="newLife" type="button">另开一局</button>
- <button id="reroll" type="button" class="accent" disabled>重抽（剩10次）</button>
+ <button id="reroll" type="button" class="accent" disabled>重抽（剩50次）</button>
  <button id="openLog" type="button" aria-haspopup="dialog" aria-controls="history">本局记录</button>
 </footer>
 <dialog id="history" aria-labelledby="logName" aria-describedby="historyNote">
@@ -5682,7 +5682,7 @@ const newLifeToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>
 class FanSession{
  constructor(token=newLifeToken()){
   this.token=token;
-  this.used=0;this.limit=10;this.jumpsUsed=0;this.jumpLimit=3;
+  this.used=0;this.limit=50;this.jumpsUsed=0;this.jumpLimit=3;
   this.attempts=new Map();
   this.life=new WheelLife.Life(book,token);
  }
@@ -6336,7 +6336,7 @@ const playerTools=(()=>{
   el('code').placeholder=daily?'挑战局不可兑换':'请输入暗号';
   text('use',daily?'已禁用':'兑换');
   if(daily){text('code-msg','挑战局限 3 次重抽，不能使用粉丝暗号。');return}
-  text('code-msg',redeemed?'本局已兑换，可无限重抽，已重抽 '+cfg.current().used+' 次。新局恢复 10 次。':'兑换后本局可无限重抽，跳转次数不变。每局限兑一次。');
+  text('code-msg',redeemed?'本局已兑换，可无限重抽，已重抽 '+cfg.current().used+' 次。新局恢复 50 次。':'兑换后本局可无限重抽，跳转次数不变。每局限兑一次。');
  }
  function settings(){
   read();identify();
